@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nature Banner</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#e8dfc8;
+padding:40px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:60px;
+}
+
+
+
+.banner{
+display:flex;
+background:white;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.banner.show{
+opacity:1;
+transform:translateY(0);
+}
+
+
+
+.image{
+flex:1;
+background-size:cover;
+background-position:center;
+min-height:220px;
+transition:1s;
+}
+
+.banner1 .image{
+background-image:url("https://i.pinimg.com/1200x/48/a0/56/48a0568d8257df5596325f8fa0a683e1.jpg");
+clip-path:polygon(0 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.banner2 .image{
+    background-image:url("https://imgp.blurt.world/768x0/https://img.blurt.world/blurtimage/jgb/96978820a0e00cb73e9062f4ffb1e937db5e4a3b.png");
+clip-path:polygon(0 0, 100% 0, 85% 100%, 0 100%);
+}
+
+.banner:hover .image{
+    transform:scale(1.1);
+}
+
+
+
+.content{
+flex:1;
+padding:40px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.content h1{
+font-size:32px;
+margin-bottom:15px;
+letter-spacing:2px;
+animation:slideText 1s ease;
+}
+
+.content p{
+color:#555;
+margin-bottom:20px;
+line-height:1.5;
+animation:fadeText 2s ease;
+}
+
+
+.icons{
+display:flex;
+gap:20px;
+}
+
+.icons i{
+background:#1d2b28;
+color:white;
+padding:12px;
+border-radius:50%;
+cursor:pointer;
+transition:0.4s;
+}
+
+.icons i:hover{
+transform:scale(1.3) rotate(10deg);
+background:#3c5f55;
+}
+
+
+@keyframes slideText{
+from{
+transform:translateX(-40px);
+opacity:0;
+}
+to{
+transform:translateX(0);
+opacity:1;
+}
+}
+
+@keyframes fadeText{
+from{
+opacity:0;
+}
+to{
+opacity:1;
+}
+}
+
+
+
+@media(max-width:768px){
+
+.banner{
+flex-direction:column;
+}
+
+.banner1 .image,
+.banner2 .image{
+clip-path:none;
+}
+
+.content{
+text-align:center;
+}
+
+.icons{
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+
+<section class="banner banner1">
+
+<div class="image"></div>
+
+<div class="content">
+
+<h1>NATURE BANNER</h1>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod.</p>
+
+<div class="icons">
+<i class="fab fa-facebook-f"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+</div>
+
+</div>
+
+</section>
+
+
+
+
+<section class="banner banner2">
+
+<div class="image"></div>
+
+<div class="content">
+
+<h1>LOREM IPSUM DOLOR SIT AMET</h1>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed diam nonummy nibh euismod.</p>
+
+<div class="icons">
+<i class="fab fa-facebook-f"></i>
+<i class="fab fa-twitter"></i>
+<i class="fab fa-instagram"></i>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<script>
+
+
+const banners = document.querySelectorAll('.banner');
+
+function showBanners(){
+
+const trigger = window.innerHeight * 0.85;
+
+banners.forEach(banner => {
+
+const top = banner.getBoundingClientRect().top;
+
+if(top < trigger){
+banner.classList.add('show');
+}
+
+});
+
+}
+
+window.addEventListener('scroll', showBanners);
+
+showBanners();
+
+</script>
+
+</body>
+</html>
